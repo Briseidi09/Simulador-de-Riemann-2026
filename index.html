@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simulador Educativo de Sumas de Riemann</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="hero">
+
+<h1>📘 Simulador Educativo de Sumas de Riemann</h1>
+
+<p>
+Aprende funciones exponenciales, integrales y sumas de Riemann paso a paso.
+</p>
+
+</header>
+
+<main class="container">
+
+<!-- TEORÍA -->
+
+<section class="card">
+
+<h2>¿Qué es una función exponencial?</h2>
+
+<p>
+Una función exponencial es aquella en la que la variable aparece en el exponente.
+</p>
+
+<div class="example-box">
+
+<p><b>Ejemplos:</b></p>
+
+<ul>
+<li>f(x)=2^x</li>
+<li>f(x)=3^x</li>
+<li>f(x)=e^x</li>
+<li>f(x)=5·(1.2)^x</li>
+</ul>
+
+</div>
+
+<p>
+Las funciones exponenciales se utilizan para modelar crecimiento poblacional,
+interés compuesto, propagación de enfermedades y muchos fenómenos naturales.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>¿Qué es una integral definida?</h2>
+
+<p>
+La integral definida permite calcular el área acumulada bajo una curva.
+</p>
+
+<div class="formula">
+
+∫ f(x) dx
+
+</div>
+
+<p>
+En este simulador veremos cómo aproximar dicha área mediante rectángulos,
+utilizando las sumas de Riemann.
+</p>
+
+</section>
+
+<section class="card">
+
+<h2>¿Qué es una suma de Riemann?</h2>
+
+<p>
+Una suma de Riemann aproxima el área bajo una curva mediante rectángulos.
+</p>
+
+<p>
+Mientras mayor sea el número de rectángulos, mejor será la aproximación.
+</p>
+
+<div class="formula">
+
+Δx = (b - a) / n
+
+</div>
+
+<ul>
+
+<li><b>Izquierda:</b> usa el extremo izquierdo.</li>
+
+<li><b>Derecha:</b> usa el extremo derecho.</li>
+
+<li><b>Punto Medio:</b> usa el centro del intervalo.</li>
+
+</ul>
+
+</section>
+
+<!-- SIMULADOR -->
+
+<section class="card">
+
+<h2>Simulador</h2>
+
+<div class="controls">
+
+<label>f(x)</label>
+<input id="func" value="2*2^x">
+
+<label>a</label>
+<input id="a" value="0">
+
+<label>b</label>
+<input id="b" value="2">
+
+<label>n</label>
+<input id="n" value="6">
+
+<select id="tipo">
+
+<option value="left">
+Izquierda
+</option>
+
+<option value="right">
+Derecha
+</option>
+
+<option value="mid">
+Punto Medio
+</option>
+
+</select>
+
+<button onclick="calcular()">
+Calcular
+</button>
+
+</div>
+
+<div class="examples">
+
+<b>Ejemplos:</b>
+
+2*2^x,
+sin(x),
+cos(x),
+x^2,
+sqrt(x),
+ln(x+1),
+e^x
+
+</div>
+
+</section>
+
+<!-- GRÁFICA -->
+
+<section class="card">
+
+<h2>Visualización</h2>
+
+<canvas id="chart"></canvas>
+
+</section>
+
+<!-- RESULTADOS -->
+
+<section class="card">
+
+<h2>Resultados</h2>
+
+<div id="resultados"></div>
+
+</section>
+
+<!-- PASO A PASO -->
+
+<section class="card">
+
+<h2>Paso a Paso</h2>
+
+<div id="pasoAPaso"></div>
+
+</section>
+
+<!-- TABLA -->
+
+<section class="card">
+
+<h2>Tabla de Cálculo</h2>
+
+<div class="table-container">
+
+<table id="tabla">
+
+<thead>
+
+<tr>
+
+<th>#</th>
+<th>xᵢ</th>
+<th>f(xᵢ)</th>
+<th>Δx</th>
+<th>Área</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- SUMA -->
+
+<section class="card">
+
+<h2>Construcción de la Suma</h2>
+
+<div id="sumaConstruccion"></div>
+
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
